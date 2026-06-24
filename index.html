@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jannatul Ferdous | Business Analyst Portfolio</title>
+
+  <style>
+    :root {
+      --black: #050505;
+      --dark: #0b0b0d;
+      --dark-2: #111114;
+      --grey: #a3a3a3;
+      --light-grey: #d4d4d4;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --white: #ffffff;
+      --accent: #bdbdbd;
+      --glow: rgba(255, 255, 255, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* COOL BLACK + GREY BACKGROUND GRAPHICS */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -5;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,0.12), transparent 24%),
+        radial-gradient(circle at 80% 20%, rgba(120,120,120,0.14), transparent 28%),
+        radial-gradient(circle at 50% 90%, rgba(180,180,180,0.08), transparent 32%),
+        linear-gradient(135deg, #030303, #0a0a0d 55%, #111116);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at center, black 0%, black 50%, transparent 90%);
+      opacity: 0.8;
+    }
+
+    .spotlight {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.13), transparent 60%);
+      filter: blur(35px);
+      z-index: -3;
+      animation: moveSpotlight 10s ease-in-out infinite alternate;
+    }
+
+    .spotlight.one {
+      top: -180px;
+      left: -120px;
+    }
+
+    .spotlight.two {
+      right: -180px;
+      bottom: -220px;
+      animation-delay: 2s;
+    }
+
+    @keyframes moveSpotlight {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+      to {
+        transform: translate(80px, 50px) scale(1.15);
+      }
+    }
+
+    /* NAVBAR - FIXED AND ALWAYS CLICKABLE */
+    nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1120px, calc(100% - 32px));
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(10, 10, 12, 0.82);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 60px rgba(0,0,0,0.55);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 25px rgba(255,255,255,0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--grey);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      padding: 8px 2px;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+      text-shadow: 0 0 18px rgba(255,255,255,0.5);
+    }
+
+    .nav-links .contact-btn {
+      color: #050505;
+      background: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 0 26px rgba(255,255,255,0.25);
+    }
+
+    .nav-links .contact-btn:hover {
+      color: #050505;
+      transform: translateY(-2px);
+    }
+
+    section,
+    header {
+      scroll-margin-top: 115px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 140px 22px 80px;
+      position: relative;
+    }
+
+    .hero-inner {
+      width: min(1120px, 100%);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 8px 14px;
+      color: var(--light-grey);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.045);
+      backdrop-filter: blur(12px);
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 0 rgba(255,255,255,0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255,255,255,0.65);
+      }
+      70% {
+        box-shadow: 0 0 0 12px rgba(255,255,255,0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(255,255,255,0);
+      }
+    }
+
+    h1 {
+      font-size: clamp(46px, 8vw, 88px);
+      line-height: 0.95;
+      letter-spacing: -0.08em;
+      margin-bottom: 22px;
+      animation: fadeUp 0.9s ease 0.05s both;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #ffffff, #bdbdbd, #6f6f6f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .typing {
+      min-height: 35px;
+      font-size: clamp(20px, 2.3vw, 28px);
+      font-weight: 800;
+      color: #d6d6d6;
+      margin-bottom: 16px;
+      animation: fadeUp 1s ease 0.15s both;
+    }
+
+    .hero-text {
+      color: var(--grey);
+      max-width: 660px;
+      font-size: 18px;
+      margin-bottom: 32px;
+      animation: fadeUp 1s ease 0.25s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      animation: fadeUp 1s ease 0.35s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      color: var(--white);
+      text-decoration: none;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      transition: 0.35s ease;
+      font-weight: 700;
+    }
+
+    .btn.primary {
+      color: #050505;
+      background: #ffffff;
+      box-shadow: 0 18px 60px rgba(255,255,255,0.16);
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 70px rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    /* RIGHT HERO DASHBOARD */
+    .hero-panel {
+      position: relative;
+      min-height: 540px;
+      border-radius: 34px;
+      padding: 1px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.35), rgba(255,255,255,0.04));
+      box-shadow: 0 30px 100px rgba(0,0,0,0.65);
+      animation: panelIn 1.1s ease 0.25s both;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      transform: translateX(-100%);
+      animation: shine 4s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%); }
+      45% { transform: translateX(120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .panel-inner {
+      height: 100%;
+      min-height: 540px;
+      border-radius: 33px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025)),
+        #09090b;
+      padding: 26px;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+      color: var(--grey);
+      font-size: 13px;
+    }
+
+    .dots span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 7px;
+      background: #555;
+    }
+
+    .profile-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 26px;
+      padding: 22px;
+      background: rgba(255,255,255,0.045);
+      margin-bottom: 18px;
+    }
+
+    .profile-card h3 {
+      font-size: 26px;
+      margin-bottom: 6px;
+      letter-spacing: -0.04em;
+    }
+
+    .profile-card p {
+      color: var(--grey);
+      font-size: 14px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .metric {
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255,255,255,0.04);
+      transition: 0.3s ease;
+    }
+
+    .metric:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.075);
+    }
+
+    .metric small {
+      color: var(--grey);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 24px;
+      margin-top: 4px;
+    }
+
+    .diagram-box {
+      height: 150px;
+      border-radius: 24px;
+      border: 1px solid var(--line-strong);
+      background:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px),
+        rgba(255,255,255,0.025);
+      background-size: 28px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diagram-line {
+      position: absolute;
+      height: 2px;
+      width: 70%;
+      top: 50%;
+      left: 15%;
+      background: linear-gradient(90deg, transparent, #ffffff, transparent);
+      box-shadow: 0 0 22px rgba(255,255,255,0.5);
+      animation: scan 3s ease-in-out infinite;
+    }
+
+    @keyframes scan {
+      0%, 100% { transform: translateY(-35px); opacity: 0.4; }
+      50% { transform: translateY(35px); opacity: 1; }
+    }
+
+    .floating-tag {
+      position: absolute;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      color: #eeeeee;
+      font-size: 13px;
+      animation: floatTag 4s ease-in-out infinite alternate;
+    }
+
+    .tag-1 {
+      right: 22px;
+      bottom: 92px;
+    }
+
+    .tag-2 {
+      left: 22px;
+      bottom: 36px;
+      animation-delay: 1s;
+    }
+
+    @keyframes floatTag {
+      from { transform: translateY(0); }
+      to { transform: translateY(-15px); }
+    }
+
+    /* SECTIONS */
+    .section {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+      padding: 95px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      color: #cccccc;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+      margin-bottom: 14px;
+    }
+
+    .section-head p,
+    .text-muted {
+      color: var(--grey);
+      font-size: 17px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 260px;
+      padding: 26px;
+      border: 1px solid var(--line-strong);
+      border-radius: 30px;
+      background:
+        linear-gradient(155deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025));
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 70px rgba(0,0,0,0.28);
+      position: relative;
+      overflow: hidden;
+      transition: 0.35s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.09), transparent);
+      transform: translateX(-120%);
+      transition: 0.6s ease;
+    }
+
+    .card:hover::before {
+      transform: translateX(120%);
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      border-color: rgba(255,255,255,0.36);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.5), 0 0 30px rgba(255,255,255,0.08);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+      font-size: 24px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      letter-spacing: -0.035em;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--grey);
+    }
+
+    /* ABOUT DETAILS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .glass-box {
+      border: 1px solid var(--line-strong);
+      border-radius: 30px;
+      padding: 28px;
+      background: rgba(255,255,255,0.045);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 80px rgba(0,0,0,0.35);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .info-item {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .info-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .info-item span {
+      color: var(--grey);
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+    }
+
+    .skill-row {
+      margin-bottom: 20px;
+    }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--light-grey);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .bar {
+      height: 10px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ffffff, #9b9b9b, #565656);
+      box-shadow: 0 0 24px rgba(255,255,255,0.25);
+      transition: width 1.6s ease;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item span {
+      color: var(--grey);
+    }
+
+    /* CONTACT */
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 34px;
+      padding: 34px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025));
+      box-shadow: 0 30px 100px rgba(0,0,0,0.45);
+      backdrop-filter: blur(18px);
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-link {
+      display: block;
+      padding: 16px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.045);
+      color: var(--white);
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateX(6px);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .contact-link small {
+      display: block;
+      color: var(--grey);
+      margin-bottom: 3px;
+    }
+
+    footer {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+      padding: 36px 0 55px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--grey);
+    }
+
+    /* REVEAL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: 0.85s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 920px) {
+      .hero-inner,
+      .about-grid,
+      .skills-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel,
+      .panel-inner {
+        min-height: 500px;
+      }
+
+      .nav-links a:not(.contact-btn) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      nav {
+        top: 10px;
+        padding: 12px 14px;
+      }
+
+      .brand {
+        font-size: 13px;
+      }
+
+      .hero {
+        padding-top: 120px;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel,
+      .panel-inner {
+        min-height: 590px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="spotlight one"></div>
+  <div class="spotlight two"></div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="brand">
+      <span class="brand-mark"></span>
+      Jannatul Ferdous
+    </div>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a class="contact-btn" href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">
+          <span class="pulse"></span>
+          IBM Business Analyst • Western Power • ECU
+        </div>
+
+        <h1>
+          Business analysis with
+          <span class="gradient-text">structure, clarity and impact.</span>
+        </h1>
+
+        <div class="typing" id="typing"></div>
+
+        <p class="hero-text">
+          I am a Business Analyst working with IBM and Western Power, focused on requirements,
+          stakeholder engagement, process improvement, digital transformation, automation opportunities,
+          and business-ready solution delivery.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">View My Work</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-inner">
+          <div class="panel-top">
+            <div class="dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div>BA Portfolio Dashboard</div>
+          </div>
+
+          <div class="profile-card">
+            <h3>Jannatul Ferdous</h3>
+            <p>Business Analyst | IBM | Western Power | ECU</p>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <small>Core Focus</small>
+              <strong>Requirements</strong>
+            </div>
+
+            <div class="metric">
+              <small>Delivery Style</small>
+              <strong>Agile</strong>
+            </div>
+
+            <div class="metric">
+              <small>Business Value</small>
+              <strong>Process</strong>
+            </div>
+
+            <div class="metric">
+              <small>Strength</small>
+              <strong>Stakeholders</strong>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <div class="diagram-line"></div>
+          </div>
+
+          <div class="floating-tag tag-1">Requirements → Design → Delivery</div>
+          <div class="floating-tag tag-2">Process Mapping • Jira • Workshops</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="section reveal">
+    <div class="section-head">
+      <div class="kicker">About Me</div>
+      <h2>Bridging business needs and technology outcomes.</h2>
+      <p>
+        I support teams by turning unclear business problems into structured requirements,
+        clear process flows, practical user stories, and validated solution outcomes.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="glass-box">
+        <h3>Professional Profile</h3>
+
+        <div class="info-list">
+          <div class="info-item">
+            <strong>Current Role</strong>
+            <span>Business Analyst at IBM</span>
+          </div>
+
+          <div class="info-item">
+            <strong>Client / Industry Experience</strong>
+            <span>Western Power — utilities, digital transformation and business process improvement</span>
+          </div>
+
+          <div class="info-item">
+            <strong>Education</strong>
+            <span>Studying at Edith Cowan University — ECU</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-box">
+        <h3>What I Do</h3>
+
+        <div class="info-list">
+          <div class="info-item">
+            <strong>Requirement Analysis</strong>
+            <span>Gathering, refining, documenting and validating business and system requirements.</span>
+          </div>
+
+          <div class="info-item">
+            <strong>Stakeholder Engagement</strong>
+            <span>Facilitating workshops, playback sessions and requirement validation discussions.</span>
+          </div>
+
+          <div class="info-item">
+            <strong>Process Improvement</strong>
+            <span>Mapping current and future-state processes to identify gaps and improvement opportunities.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section reveal">
+    <div class="section-head">
+      <div class="kicker">Experience</div>
+      <h2>Focused on business value, delivery quality and stakeholder alignment.</h2>
+      <p>
+        My work sits across business analysis, project delivery, process design,
+        requirements documentation and solution validation.
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🏢</div>
+        <h3>IBM Business Analyst</h3>
+        <p>
+          Working in a business analyst capacity to understand business needs, define clear requirements,
+          support agile delivery, and coordinate between business and technical stakeholders.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Western Power Experience</h3>
+        <p>
+          Supporting utility-sector initiatives involving process improvement, customer-facing workflows,
+          requirement validation, operational handovers and digital solution design.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>ECU Academic Foundation</h3>
+        <p>
+          Building academic and professional capability through studies at Edith Cowan University,
+          with a focus on applied business, technology and analytical thinking.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section reveal">
+    <div class="section-head">
+      <div class="kicker">Business Analysis Work</div>
+      <h2>Selected BA-focused work areas.</h2>
+      <p>
+        These examples represent the type of work I focus on as a Business Analyst.
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">📋</div>
+        <h3>Requirements Discovery & Validation</h3>
+        <p>
+          Facilitating workshops, capturing stakeholder inputs, documenting requirements,
+          identifying gaps, and confirming business needs before solution delivery.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🧭</div>
+        <h3>Process Mapping & Future-State Design</h3>
+        <p>
+          Creating clear current-state and future-state process flows to support business understanding,
+          change discussions, solution design and operational handover.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🧩</div>
+        <h3>User Stories & Acceptance Criteria</h3>
+        <p>
+          Translating business requirements into Jira-ready user stories, acceptance criteria,
+          business rules, field mappings and testable outcomes.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Data, Reporting & Dashboard Thinking</h3>
+        <p>
+          Supporting data-driven decisions through reporting logic, dashboard concepts,
+          insights gathering and business-friendly presentation of complex information.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔄</div>
+        <h3>Change Impact & Readiness</h3>
+        <p>
+          Assessing impacts on users, teams, systems and processes to support smoother adoption,
+          reduced ambiguity and clearer change communication.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Stakeholder Collaboration</h3>
+        <p>
+          Working with product owners, SMEs, delivery teams and business users to align expectations,
+          validate requirements and support decision-making.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section reveal">
+    <div class="section-head">
+      <div class="kicker">Skills</div>
+      <h2>Strong BA toolkit with practical delivery focus.</h2>
+      <p>
+        A combination of analytical thinking, communication, documentation,
+        facilitation and delivery support.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="glass-box">
+        <div class="skill-row">
+          <div class="skill-label">
+            <span>Business Requirements Analysis</span>
+            <span>95%</span>
+          </div>
+          <div class="bar"><span data-width="95%"></span></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-label">
+            <span>Stakeholder Engagement</span>
+            <span>92%</span>
+          </div>
+          <div class="bar"><span data-width="92%"></span></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-label">
+            <span>Process Mapping</span>
+            <span>90%</span>
+          </div>
+          <div class="bar"><span data-width="90%"></span></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-label">
+            <span>Jira / Agile Delivery</span>
+            <span>88%</span>
+          </div>
+          <div class="bar"><span data-width="88%"></span></div>
+        </div>
+
+        <div class="skill-row">
+          <div class="skill-label">
+            <span>Documentation & Communication</span>
+            <span>94%</span>
+          </div>
+          <div class="bar"><span data-width="94%"></span></div>
+        </div>
+      </div>
+
+      <div class="glass-box timeline">
+        <div class="timeline-item">
+          <strong>Business Analysis</strong>
+          <span>Requirements gathering, gap analysis, user stories, business rules and acceptance criteria.</span>
+        </div>
+
+        <div class="timeline-item">
+          <strong>Delivery Support</strong>
+          <span>Agile ceremonies, Jira backlog support, requirement clarification and sprint-ready documentation.</span>
+        </div>
+
+        <div class="timeline-item">
+          <strong>Process & Systems Thinking</strong>
+          <span>End-to-end workflow understanding, current-state mapping, future-state design and operational impacts.</span>
+        </div>
+
+        <div class="timeline-item">
+          <strong>Professional Communication</strong>
+          <span>Clear stakeholder updates, meeting facilitation, validation sessions and decision-ready summaries.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section reveal">
+    <div class="contact-panel">
+      <div>
+        <div class="kicker">Contact</div>
+        <h2>Let’s connect.</h2>
+        <p class="text-muted">
+          Available for business analysis, requirements, process mapping,
+          stakeholder engagement and digital transformation discussions.
+        </p>
+      </div>
+
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:jfochira@gmail.com">
+          <small>Email</small>
+          jfochira@gmail.com
+        </a>
+
+        <a class="contact-link" href="tel:+61414240744">
+          <small>Phone</small>
+          +61 414 240 744
+        </a>
+
+        <a class="contact-link" href="#home">
+          <small>Navigation</small>
+          Back to top
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Jannatul Ferdous — Business Analyst Portfolio
+  </footer>
+
+  <script>
+    /* TYPING ANIMATION */
+    const typingWords = [
+      "IBM Business Analyst",
+      "Western Power Delivery Experience",
+      "ECU Student",
+      "Requirements • Process • Stakeholders",
+      "Business Analysis for Digital Transformation"
+    ];
+
+    const typingElement = document.getElementById("typing");
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+      const currentWord = typingWords[wordIndex];
+      typingElement.textContent = currentWord.substring(0, charIndex) + "|";
+
+      if (!deleting && charIndex < currentWord.length) {
+        charIndex++;
+        setTimeout(typeEffect, 75);
+      } else if (deleting && charIndex > 0) {
+        charIndex--;
+        setTimeout(typeEffect, 42);
+      } else {
+        deleting = !deleting;
+
+        if (!deleting) {
+          wordIndex = (wordIndex + 1) % typingWords.length;
+        }
+
+        setTimeout(typeEffect, deleting ? 1000 : 250);
+      }
+    }
+
+    typeEffect();
+
+    /* SCROLL REVEAL */
+    const revealElements = document.querySelectorAll(".reveal");
+    const skillBars = document.querySelectorAll(".bar span");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+
+          if (entry.target.id === "skills") {
+            skillBars.forEach((bar) => {
+              bar.style.width = bar.dataset.width;
+            });
+          }
+        }
+      });
+    }, { threshold: 0.18 });
+
+    revealElements.forEach((element) => observer.observe(element));
+
+    /* ACTIVE NAV HIGHLIGHT + FIXED NAV RELIABILITY */
+    const sections = document.querySelectorAll("header[id], section[id]");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 140;
+        const sectionHeight = section.offsetHeight;
+
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+
+    /* SMOOTH CLICK SCROLL - THIS FIXES NAVBAR CLICK ISSUE */
+    navLinks.forEach((link) => {
+      link.addEventListener("click", function(event) {
+        const targetId = this.getAttribute("href");
+
+        if (targetId.startsWith("#")) {
+          event.preventDefault();
+
+          const targetSection = document.querySelector(targetId);
+
+          if (targetSection) {
+            window.scrollTo({
+              top: targetSection.offsetTop - 95,
+              behavior: "smooth"
+            });
+          }
+        }
+      });
+    });
+
+    /* PREMIUM PANEL MOUSE MOVEMENT */
+    const panel = document.querySelector(".hero-panel");
+
+    document.addEventListener("mousemove", (event) => {
+      if (!panel) return;
+
+      const x = (window.innerWidth / 2 - event.clientX) / 55;
+      const y = (window.innerHeight / 2 - event.clientY) / 55;
+
+      panel.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+    });
+  </script>
+</body>
+</html>
